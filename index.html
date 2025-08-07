@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#service">Service</a></li>
+            <li><a href="contact.html">Contacts</a></li>
+        </ul>
+    </nav>
+    <h1>Food Delivery - Book Your Favorite Dish</h1>
+    <div id="food-cards" class="cards-container"></div>
+    <!-- Booking Details Modal -->
+    <div id="booking-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="close-modal" class="close">&times;</span>
+            <h2>Book Your Dish</h2>
+            <form id="booking-form">
+                <div><strong>Dish:</strong> <span id="selected-dish"></span></div>
+                <label>Name:<br><input type="text" id="user-name" required></label><br>
+                <label>Phone:<br><input type="tel" id="user-phone" required></label><br>
+                <label>Address:<br><textarea id="user-address" required></textarea></label><br>
+                <label>Payment Method:<br>
+                    <select id="user-payment" required>
+                        <option value="">Select Payment</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                    </select>
+                </label><br>
+                <button type="submit" class="book-btn">Confirm Booking</button>
+                <div style="text-align:center; margin-top:18px;">
+                  <button type="button" id="next-btn" style="font-size:1.1em; padding:12px 36px; border-radius:30px; background: linear-gradient(90deg, #ff9800 0%, #ff5e62 100%); color:#fff; font-family:'Quicksand', 'Segoe UI', Arial, sans-serif; font-weight:bold; box-shadow:0 2px 8px rgba(255,94,98,0.12); border:none; cursor:pointer;">Next</button>
+                </div>
+                <!-- Big Image Modal -->
+                <div id="big-pic-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
+                  <div style="position:relative; max-width:90vw; max-height:90vh; display:flex; flex-direction:column; align-items:center;">
+                    <span id="close-big-pic" style="position:absolute; top:10px; right:20px; font-size:2em; color:#fff; cursor:pointer;">&times;</span>
+                    <img id="big-pic-img" src="" alt="Big Dish" style="max-width:80vw; max-height:80vh; border-radius:24px; box-shadow:0 4px 32px rgba(0,0,0,0.25);">
+                  </div>
+                </div>
+            </form>
+            <div id="booking-success" style="display:none; color:green; margin-top:10px;"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <button id="next-heading-btn" class="next-button" style="display:block; margin:30px auto 0 auto; font-size:1.3em; padding:14px 44px; border-radius:32px; background: linear-gradient(90deg, #ff9800 0%, #ff5e62 100%); color:#fff; font-family:'Quicksand', 'Segoe UI', Arial, sans-serif; font-weight:bold; box-shadow:0 2px 12px rgba(255,94,98,0.14); border:none; cursor:pointer; letter-spacing:2px;">NEXT</button>
+    <script>
+      document.getElementById('view-booking-btn') && (document.getElementById('view-booking-btn').onclick = function() {
+        window.location.href = 'booking.html';
+      });
+      document.getElementById('next-btn') && (document.getElementById('next-btn').onclick = function() {
+        // Get selected dish name
+        var dishName = document.getElementById('selected-dish').textContent;
+        // Find dish image from JS dishes array
+        var dishImg = '';
+        if (window.dishes && dishName) {
+          var found = window.dishes.find(function(d){ return d.name === dishName; });
+          if (found) dishImg = found.image;
+        }
+        // If not found, show placeholder
+        if (!dishImg) dishImg = 'https://via.placeholder.com/600x400?text=No+Image';
+        document.getElementById('big-pic-img').src = dishImg;
+        document.getElementById('big-pic-modal').style.display = 'flex';
+      });
+      document.getElementById('close-big-pic') && (document.getElementById('close-big-pic').onclick = function() {
+        document.getElementById('big-pic-modal').style.display = 'none';
+      });
+      document.getElementById('next-heading-btn') && (document.getElementById('next-heading-btn').onclick = function() {
+        window.location.href = 'booking.html';
+      });
+    </script>
+    <!-- ...existing code... -->
+</body>
+</html>

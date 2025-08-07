@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Booking Details - Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#service">Service</a></li>
+            <li><a href="contact.html">Contacts</a></li>
+        </ul>
+    </nav>
+    <h1>Your Booking Details</h1>
+    <div class="booking-details" style="max-width:500px;margin:30px auto;padding:30px 32px;background:#fffbe7;border-radius:18px;box-shadow:0 2px 12px rgba(255,94,98,0.08);color:#ff5722;font-family:'Quicksand','Segoe UI',Arial,sans-serif;">
+        <p><strong>Dish:</strong> <span id="booking-dish">(No dish selected)</span></p>
+        <p><strong>Name:</strong> <span id="booking-name">-</span></p>
+        <p><strong>Phone:</strong> <span id="booking-phone">-</span></p>
+        <p><strong>Address:</strong> <span id="booking-address">-</span></p>
+        <p><strong>Payment Method:</strong> <span id="booking-payment">-</span></p>
+        <div style="text-align:center; margin-top:30px;">
+          <button id="next-btn" style="font-size:1.1em; padding:12px 36px; border-radius:30px; background: linear-gradient(90deg, #ff9800 0%, #ff5e62 100%); color:#fff; font-family:'Quicksand', 'Segoe UI', Arial, sans-serif; font-weight:bold; box-shadow:0 2px 8px rgba(255,94,98,0.12); border:none; cursor:pointer;">Next</button>
+        </div>
+    </div>
+    <footer class="footer">&copy; 2025 Food Delivery. All rights reserved.</footer>
+    <script>
+      // Load booking details from localStorage if available
+      window.onload = function() {
+        document.getElementById('booking-dish').textContent = localStorage.getItem('bookingDish') || '(No dish selected)';
+        document.getElementById('booking-name').textContent = localStorage.getItem('bookingName') || '-';
+        document.getElementById('booking-phone').textContent = localStorage.getItem('bookingPhone') || '-';
+        document.getElementById('booking-address').textContent = localStorage.getItem('bookingAddress') || '-';
+        document.getElementById('booking-payment').textContent = localStorage.getItem('bookingPayment') || '-';
+        document.getElementById('next-btn').onclick = function() {
+          alert('Next button clicked! You can add your next page navigation or action here.');
+        };
+      };
+    </script>
+</body>
+</html>
